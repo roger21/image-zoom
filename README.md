@@ -1,33 +1,51 @@
 # image zoom 0.1.2
-#### Basic image zoom functionality as a user-script for your web browser.
 
-This is a [user-script](https://en.wikipedia.org/wiki/Userscript) for your web browser, you need either [Greasemonkey](https://www.greasespot.net/), [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/) to install and use it, the later two might be preferred since [Greasemonkey v4+ does not support frames yet](https://github.com/greasemonkey/greasemonkey/issues/2574).
+#### Basic image zoom functionality as a user script for your web browser.
 
-This script allows you to easily zoom an image in a web page with your mouse buttons and wheel.
+This is a [user script](https://en.wikipedia.org/wiki/Userscript) for your web browser, you need a user script manager (such as [Greasemonkey](https://www.greasespot.net/), [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/)) to install and use it.
+
+This script allows you to easily zoom images in and out on web pages using your mouse buttons and mouse wheel.
 
 ## Installation
-Once you have installed either [Greasemonkey](https://www.greasespot.net/), [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/) for your web browser, you just click on [the link to the raw version of this script](https://raw.githubusercontent.com/roger21/image-zoom/master/image_zoom.user.js) to install it and your user-script manager extension will ask you to confirm the installation.
+
+Once you have installed a user script manager in your web browser, simply click [the link to the raw version of this script](https://raw.githubusercontent.com/roger21/image-zoom/master/image_zoom.user.js) to install it. Your user script manager will then ask you to confirm the installation.
 
 ### Important note for Linux users
-On Linux, the context menu is triggered on mousedown (instead of mouseup on Windows), this makes the script to not work properly. With Firefox you can change it to mouseup by setting the about:config option `ui.context_menus.after_mouseup` to `true` (see bug [1360278](https://bugzilla.mozilla.org/show_bug.cgi?id=1360278)). With Chomium it dosen't seem to be feasable.
+
+On Linux, the context menu is triggered on mousedown (rather than on mouseup, as on Windows), which prevents the script from working properly.
+
+With Firefox, you can change this behavior by setting the `about:config` option `ui.context_menus.after_mouseup` to `true` (see bug [1360278](https://bugzilla.mozilla.org/show_bug.cgi?id=1360278)).
+
+With Chromium, however, this does not appear to be possible.
 
 ### Tested platforms
-So far the script has been tested successfully on:
+
+So far, the script has been successfully tested on:
+
 * Firefox / Windows
 * Chromium / Windows
-* Firefox / Linux with the option `ui.context_menus.after_mouseup` set to `true`
+* Firefox / Linux, with the `ui.context_menus.after_mouseup` option set to `true`
 
-## Features
-This script currently has two zoom features:
-* **Max the image size** to the size of the web page window by **pressing and holding the right mouse button on an image and then clicking the left mouse button**, pressing and holding the right mouse button and then clicking the left mouse button again restores the original size of the image in the web page.
-* **Incrementally zoom or unzoom an image** by pressing and holding **the right mouse button on an image and then moving the mouse wheel up or down** to unzoom or zoom the image, pressing and holding the right mouse button and then clicking the left mouse button after an incremental zoom restores the original size of the image in the web page.
+## Usage
 
-The following image is there so you can test the script on it:
+This script currently offers two zoom modes:
+
+* **Maximize size:** Press and hold the right mouse button over an image, then click the left mouse button to enlarge the image to fit the browser window. Repeat the same action to restore the image to its original size.
+
+* **Incremental zoom:** Press and hold the right mouse button over an image, then scroll the mouse wheel up or down to zoom in or out. Press and hold the right mouse button over the image again, then click the left mouse button to restore the image to its original size.
+
+The following image can be used to test the script:
 
 ![test image](https://avatars0.githubusercontent.com/u/892186?s=460&v=4)
 
 ## Tweaking the script
-Four settings might be tweaked in the script (you may edit the script from your user-script manager extension):
-* The **`zoom_factor`**, a double that must be more than `1` and that specifies the amount of zoom or unzoom at each wheel input for the incremental zoom feature (default to `1.25` a.k.a 125%).
-* The **`zoom_direction`**, the wheel direction to zoom (as opposed to unzoom) for the incremental zoom feature, change to whatever you want to reverse (default to `"down"`).
-* **`zoom_follows_cursor_x`** and **`zoom_follows_cursor_y`**, booleans that make the incremental zoom feature follows the mouse cursor (default both to `true`).
+
+Four settings can be adjusted in the script (you can edit the script directly from your user script manager):
+
+* **`zoom_factor`:** A floating-point number greater than `1` that sets the factor by which the image is zoomed in or out with each mouse wheel movement when using the incremental zoom mode. The default value is `1.25` (125%).
+
+* **`zoom_direction`:** Determines which mouse wheel direction zooms in (rather than out) when using the incremental zoom mode. Set it to any other value (such as `"up"`) to reverse the default behavior. The default value is `"down"`.
+
+* **`zoom_follows_cursor_x`** and **`zoom_follows_cursor_y`:** Boolean values (`true` or `false`) that determine whether the incremental zoom mode follows the mouse cursor along the X and Y axes, respectively. The default value is `true` for both.
+
+**Note:** This `README` was heavily rewritten using AI.
